@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lbl.seckill.mapper.SeckillMapper">
+
+    <!-- 结果映射 -->
+    <resultMap id="SeckillResultMap" type="com.lbl.seckill.bean.entity.Seckill">
+        <id column="seckill_id" property="seckillId" jdbcType="INTEGER"/>
+        <result column="seckill_password" property="seckillPassword" jdbcType="INTEGER"/>
+        <result column="amount" property="amount" jdbcType="INTEGER"/>
+        <result column="seckill_result" property="seckillResult" jdbcType="VARCHAR"/>
+    </resultMap>
+
+    <!-- 更新抢答结果到数据库 -->
+    <update id="setResult">
+        UPDATE seckill 
+        SET seckill_result = #{ranged} 
+        WHERE seckill_password = #{seckillPassword}
+    </update>
+
+    <!-- 查询抢答活动结果 -->
+    <select id="getResult" parameterType="java.lang.String" resultMap="SeckillResultMap">
+        SELECT 
+            seckill_id,
+            seckill_password,
+            amount,
+            seckill_result
+        FROM seckill 
+        WHERE seckill_password = #{seckillPassword}
+    </select>
+
+
+
+
+
+</mapper>
